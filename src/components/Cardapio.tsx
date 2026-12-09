@@ -62,9 +62,18 @@ export function Cardapio() {
   }, [busca]);
 
   useEffect(() => {
-    document
-      .querySelector(`[data-aba="${ativa}"]`)
-      ?.scrollIntoView({ inline: "center", block: "nearest" });
+    // Centraliza a aba ativa rolando só a barra de abas, sem mexer na rolagem da página.
+    const aba = document.querySelector<HTMLElement>(`[data-aba="${ativa}"]`);
+    const barra = aba?.parentElement;
+    if (aba && barra)
+      barra.scrollTo({
+        left:
+          barra.scrollLeft +
+          aba.getBoundingClientRect().left -
+          barra.getBoundingClientRect().left -
+          (barra.clientWidth - aba.clientWidth) / 2,
+        behavior: "smooth",
+      });
   }, [ativa]);
 
   const adicionar = useCallback((l: LinhaPedido) => {
@@ -155,7 +164,7 @@ export function Cardapio() {
 
       <nav
         aria-label="Categorias do cardápio"
-        className="sticky top-0 z-10 border-b border-linha bg-kraft/95 backdrop-blur"
+        className="sticky top-0 z-10 border-b border-linha bg-kraft"
       >
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-5 py-3 sm:px-8">
           <div className="sem-barra flex flex-1 gap-1.5 overflow-x-auto">

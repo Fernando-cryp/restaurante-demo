@@ -29,7 +29,6 @@
 
 html {
   scroll-padding-top: 76px;
-  scroll-behavior: smooth;
 }
 
 body {
@@ -111,6 +110,7 @@ h3 {
 @media (prefers-reduced-motion: no-preference) {
   .faixa {
     animation: faixa 32s linear infinite;
+    will-change: transform;
   }
 }
 
