@@ -77,7 +77,7 @@ export const negocio: Negocio = {
     cidade: "São Paulo",
     uf: "SP",
   },
-  siteUrl: "https://brasa-burger.vercel.app",
+  siteUrl: "https://restaurante-demo-puce.vercel.app",
   taxaEntrega: 6,
   tempoEntrega: "30 a 50 min",
   pagamentos: ["Pix", "Cartão", "Dinheiro"],
