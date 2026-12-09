@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/*
+  Direção visual: balcão de hamburgueria de bairro.
+  Capa com foto em tela cheia, cardápio em papel kraft, carrinho como comanda da cozinha.
+  As cores do cliente vêm de src/content/negocio.ts (aplicadas no layout).
+*/
+:root {
+  color-scheme: light;
+  --kraft: #f3ebdd;
+  --papel: #fffaf2;
+  --tinta: #231c17;
+  --suave: #74675a;
+  --linha: #e2d5bf;
+}
+
+@theme inline {
+  --color-kraft: var(--kraft);
+  --color-papel: var(--papel);
+  --color-tinta: var(--tinta);
+  --color-suave: var(--suave);
+  --color-linha: var(--linha);
+  --color-principal: var(--cor-principal);
+  --color-destaque: var(--cor-destaque);
+  --color-escuro: var(--cor-escuro);
+  --font-sans: var(--font-texto);
+  --font-display: var(--font-titulo);
+}
+
+html {
+  scroll-padding-top: 76px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--kraft);
+  color: var(--tinta);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-titulo), "Arial Narrow", sans-serif;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cor-destaque);
+  outline-offset: 2px;
+}
+
+/* Borda serrilhada da comanda */
+.comanda {
+  --dente: 10px;
+  mask: conic-gradient(
+      from -45deg at bottom,
+      #0000,
+      #000 1deg 89deg,
+      #0000 90deg
+    )
+    50% / calc(var(--dente) * 2) 100%;
+  padding-bottom: calc(var(--dente) + 1.25rem);
+}
+
+.numeros {
+  font-variant-numeric: tabular-nums;
+}
+
+.sem-barra {
+  scrollbar-width: none;
+}
+.sem-barra::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .pulo {
+    animation: pulo 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .subir {
+    animation: subir 0.28s ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes pulo {
+  40% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faixa {
+    animation: faixa 32s linear infinite;
+  }
+}
+
+@keyframes faixa {
+  to {
+    transform: translateX(-50%);
+  }
+}
